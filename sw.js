@@ -1,5 +1,5 @@
 // Change VERSION every time you upload a new build of the game
-const VERSION='bhd-v2';
+const VERSION='bhd-v3';
 const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const FILES=['./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png',THREE_URL].map(u=>new URL(u,self.location).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
