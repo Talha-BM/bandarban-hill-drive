@@ -243,6 +243,17 @@
   }
 #hud,#hud *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#hud [data-k],#wheel-ctrl{touch-action:none}
 @media (pointer:coarse){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* About story (scoped to the About screen) */
+.about-wrap{position:absolute;left:0;right:0;margin:0 auto;width:min(94%,720px);top:calc(10px + env(safe-area-inset-top,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px}
+.story{flex:1;min-height:0;width:100%;box-sizing:border-box;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left;padding:clamp(18px,4vw,42px);border-radius:16px;background:rgba(9,20,17,.82);border:1px solid rgba(242,178,51,.28);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#e4ebe6;font:400 clamp(16px,2.2vw,18px)/1.95 'Noto Serif Bengali','Noto Sans Bengali','Hind Siliguri','Nirmala UI',Vrinda,serif;text-rendering:optimizeLegibility;scrollbar-width:thin;scrollbar-color:#f2b23366 transparent}
+.story h2{margin:0 0 1.2em;text-align:center;color:#f2b233;font-size:clamp(23px,4.4vw,33px);line-height:1.5}
+.story h2::after{content:"";display:block;width:64px;height:2px;margin:.55em auto 0;background:#c8432b}
+.story p{margin:0 auto 1.25em;max-width:36em}.story b{color:#fff3d6}
+.story .dedication{border-left:3px solid #c8432b;padding-left:14px}
+.story .closing{text-align:center;color:#f2b233;margin-top:1.8em}
+.story footer{max-width:36em;margin:1.8em auto 0;text-align:right;line-height:1.7}
+.about-wrap button{flex:none;margin:0}
+@media (max-height:480px){.about-wrap .eyebrow{display:none}.story{padding:16px 22px;line-height:1.85}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#102a22">
@@ -3040,10 +3051,18 @@ function stopPreviews(){
 }
 function about(){
   stopPreviews();mode='menu';
-  show('<div class="eyebrow">BANDARBAN HILL DRIVE</div><h1>About</h1>'+
-    '<p>Drive authentic hill routes inspired by Bandarban, Bangladesh — Chimbuk, Nilgiri, Thanchi, and muddy mountain trails — with 3 playable vehicles (Chander Gari, Off-Road 4x4 Jeep, and Titan 250 Dirt Bike), 8-checkpoint missions, endless Free Drive, dynamic weather, fuel management, and army checkpoints.</p>'+
-    '<p><b>Controls:</b> W/▲ Gas · S/▼ Brake/Reverse · A/D or On-Screen Wheel Steer · Space Handbrake · C Camera · L Lights · H Horn · F Petrol / Checkpoint · P Pause</p>'+
-    '<div class="menu-row">'+btn('Back','menu','btn-sub')+'</div>');
+  show(`<div class="about-wrap"><div class="eyebrow">BANDARBAN HILL DRIVE</div>
+<article class="story" lang="bn" tabindex="0">
+<h2>আমার গল্প, আমার প্রথম চেষ্টা</h2>
+<p><b lang="en">BANDARBAN HILL DRIVE</b> আমার তৈরি প্রথম গেম। সত্যি বলতে, এটাকে খুব বড় কোনো অর্জন বা অসাধারণ কিছু বলার মতো জায়গায় হয়তো এখনো পৌঁছাইনি। তবে এটি আমার কাছে একটু অন্যরকম।</p>
+<p>নিজের শহর বান্দরবানের প্রতি ভালো লাগা থেকেই এই ছোট্ট উদ্যোগের শুরু। পাহাড়ি আঁকাবাঁকা রাস্তা, চেনা পরিবেশ, আর আমাদের শহরের সেই পরিচিত চাঁদের গাড়িগুলো—এই দৃশ্যগুলোর সামান্য একটা ছোঁয়া গেমের ভেতরে তুলে ধরার ইচ্ছা ছিল। হয়তো বাস্তব বান্দরবানের পুরো সৌন্দর্য এখানে ফুটিয়ে তোলা সম্ভব হয়নি, তবুও নিজের শহরের পরিচিত কিছু অনুভূতি ধরে রাখার চেষ্টা করেছি।</p>
+<p>গেমটি তৈরি করেছি আমার বিশ্ববিদ্যালয় ভর্তি পরীক্ষার প্রস্তুতির সময়টাতে। পড়াশোনা, পরীক্ষা আর ভবিষ্যৎ নিয়ে নানা ব্যস্ততার মাঝেও অবসর সময়ে একটু একটু করে কাজ করেছি। সময়টা হয়তো খুব সহজ ছিল না, কিন্তু নিজের একটা ছোট্ট স্বপ্নকে বাস্তবে রূপ দেওয়ার ইচ্ছেটা ছিল।</p>
+<p>আমি জানি, এটি খুব সামান্য একটি কাজ। এখানে অনেক সীমাবদ্ধতা আছে, অনেক কিছুই এখনো শেখার বাকি। তবুও আমার কাছে এটি একটি শুরু। হয়তো একদিন আরও ভালো কিছু তৈরি করতে পারব। আপাতত এটুকুই—একটি ছোট্ট চেষ্টা, নিজের আগ্রহ আর ভালো লাগা থেকে।</p>
+<p class="dedication"><b>এই গেমটি উৎসর্গ করছি আমার পরিবারের মানুষদের এবং জীবনের একজন বিশেষ মানুষকে।</b> তাঁদের প্রতি ভালোবাসা, কৃতজ্ঞতা ও অনুপ্রেরণার ছোট্ট নিদর্শন হিসেবেই এই সৃষ্টি।</p>
+<p>যাঁরা সময় নিয়ে গেমটি খেলবেন, দেখবেন কিংবা এই ছোট্ট প্রচেষ্টার পাশে থাকবেন, তাঁদের প্রত্যেকের প্রতি আন্তরিক কৃতজ্ঞতা।</p>
+<p class="closing"><em>এটি কেবল শুরু। সামনে পথচলা আরও অনেক বাকি।</em></p>
+<footer lang="en">— <b>Talha Bin Mostofa</b><br><em>Creator of BANDARBAN HILL DRIVE</em></footer>
+</article>`+btn('Back','menu','btn-sub')+'</div>');
 }
 function menu(){
   stopPreviews();mode='menu';
